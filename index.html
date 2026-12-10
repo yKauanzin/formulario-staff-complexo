@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recrutamento | Complexo do Bruxo</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:radial-gradient(circle at top,#291044,#08080c 55%);
+ color:white;font-family:Arial,sans-serif;
+}
+.container{
+ max-width:520px;margin:20px auto;padding:25px;
+ background:#111116;border:1px solid #873bca;
+ border-radius:18px;
+ box-shadow:0 0 25px #8b36cc44;
+}
+.logo{text-align:center;font-size:13px;color:#c78aff;letter-spacing:3px}
+h1{text-align:center;color:#c77bff;font-size:27px}
+.sub{text-align:center;color:#aaa;font-size:13px;margin-bottom:25px}
+.aviso{background:#21152d;padding:13px;border-radius:10px;color:#d9b5ff;font-size:13px}
+label{display:block;margin-top:19px;font-weight:bold;font-size:14px}
+input,select,textarea{
+ width:100%;margin-top:8px;padding:14px;
+ border-radius:9px;border:1px solid #55316d;
+ background:#1b1b23;color:white;font-size:15px;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#bd69ff;box-shadow:0 0 8px #a64aff55;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+ width:100%;margin-top:24px;padding:16px;
+ border:0;border-radius:10px;
+ background:linear-gradient(90deg,#7625b5,#bd65ff);
+ color:white;font-size:16px;font-weight:bold;
+}
+button:disabled{opacity:.5}
+#status{text-align:center;margin-top:15px;color:#d6a4ff}
+footer{text-align:center;color:#777;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">RECRUTAMENTO OFICIAL</div>
+<h1>COMPLEXO DO BRUXO</h1>
+<p class="sub">FORMULÁRIO DE INSCRIÇÃO STAFF</p>
+
+<div class="aviso">
+Responda todas as perguntas com sinceridade.
+As inscrições serão analisadas pela direção.
+</div>
+
+<form id="form">
+
+<label>1. Nome no Roblox</label>
+<input name="roblox" required placeholder="Seu nickname">
+
+<label>2. Qual sua idade?</label>
+<input name="idade" type="number" min="13" max="99" required>
+
+<label>3. Seu usuário no Discord</label>
+<input name="discord" required placeholder="Ex: usuario">
+
+<label>4. Qual cargo deseja ocupar?</label>
+<select name="cargo" required>
+<option value="">Selecione</option>
+<option>Moderador</option>
+<option>Staff</option>
+<option>Supervisor</option>
+<option>Staff Chefe</option>
+<option>Diretor</option>
+<option>Outro</option>
+</select>
+
+<label>5. Há quanto tempo joga Roblox?</label>
+<input name="tempo_roblox" required>
+
+<label>6. Há quanto tempo conhece o Complexo do Bruxo?</label>
+<input name="tempo_jogo" required>
+
+<label>7. Já trabalhou como staff?</label>
+<select name="experiencia" required>
+<option value="">Selecione</option>
+<option>Sim</option>
+<option>Não</option>
+</select>
+
+<label>8. Em qual jogo já foi staff?</label>
+<textarea name="jogo_anterior" required></textarea>
+
+<label>9. Quais cargos já ocupou?</label>
+<textarea name="cargos_anteriores" required></textarea>
+
+<label>10. Quantas horas por dia pode ficar disponível?</label>
+<select name="horas" required>
+<option value="">Selecione</option>
+<option>Menos de 1 hora</option>
+<option>1 a 2 horas</option>
+<option>3 a 4 horas</option>
+<option>Mais de 4 horas</option>
+</select>
+
+<label>11. Em quais horários costuma entrar?</label>
+<input name="horarios" required>
+
+<label>12. Sabe utilizar comandos administrativos?</label>
+<select name="comandos" required>
+<option value="">Selecione</option>
+<option>Sim, muito bem</option>
+<option>Conheço alguns</option>
+<option>Não, mas quero aprender</option>
+</select>
+
+<label>13. Como agiria se um jogador desrespeitasse as regras?</label>
+<textarea name="regras" required></textarea>
+
+<label>14. Como resolveria uma discussão entre dois jogadores?</label>
+<textarea name="discussao" required></textarea>
+
+<label>15. Por que devemos escolher você para a equipe?</label>
+<textarea name="motivo" required></textarea>
+
+<label>16. Qual sua maior qualidade como membro da equipe?</label>
+<textarea name="qualidade" required></textarea>
+
+<label>17. Situação prática: um jogador está acusando outro de trapacear. O que você faria?</label>
+<textarea name="situacao" required></textarea>
+
+<label>18. Você aceita seguir as regras e respeitar a hierarquia da equipe?</label>
+<select name="aceite" required>
+<option value="">Selecione</option>
+<option>Sim, aceito</option>
+<option>Não aceito</option>
+</select>
+
+<button id="enviar" type="submit">ENVIAR CANDIDATURA</button>
+<div id="status"></div>
+</form>
+
+<footer>COMPLEXO DO BRUXO • RECRUTAMENTO STAFF</footer>
+</div>
+
+<script>
+const API_URL = "COLE_AQUI_A_URL_DO_SERVIDOR_SEGURO";
+
+document.getElementById("form").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const botao=document.getElementById("enviar");
+ const status=document.getElementById("status");
+
+ if(this.aceite.value!=="Sim, aceito"){
+  status.textContent="É necessário aceitar as regras da equipe.";
+  return;
+ }
+
+ if(API_URL==="COLE_AQUI_A_URL_DO_SERVIDOR_SEGURO"){
+  status.textContent="Formulário em configuração. Aguarde a publicação!";
+  return;
+ }
+
+ botao.disabled=true;
+ status.textContent="Enviando candidatura...";
+
+ try{
+  const dados=Object.fromEntries(new FormData(this).entries());
+  const resposta=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(dados)
+  });
+  if(!resposta.ok)throw new Error();
+  status.textContent="Candidatura enviada com sucesso!";
+  this.reset();
+ }catch(error){
+  status.textContent="Erro ao enviar. Tente novamente.";
+ }finally{
+  botao.disabled=false;
+ }
+});
+</script>
+</body>
+</html>
+  
